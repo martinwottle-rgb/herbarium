@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ein Abend in der Staatsoper</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<style>
+/* Layout: one herbarium sheet centred on a paper ground, a single specimen label in the middle. Deliberately one paper look in both themes. */
+:root {
+  --paper: #F3EEE3;
+  --sheet: #FBF8F1;
+  --ink: #2B2A24;
+  --ink-soft: #5A5040;
+  --rule: #B8AD98;
+  --leaf: #3E5B45;
+  --petal: #FFFFFF;
+  --stamen: #D9B84A;
+  --display: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  color-scheme: light;
+}
+html, body { background: var(--paper); color: var(--ink); margin: 0; }
+body {
+  font-family: var(--display);
+  min-height: 100%;
+  padding-block: 32px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; justify-content: center;
+}
+.sheet {
+  width: 100%; max-width: 440px; background: var(--sheet);
+  border: 1px solid var(--rule); padding: 6px;
+}
+.inner {
+  border: 0.5px solid var(--rule); padding: 28px 24px 22px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0;
+}
+.eyebrow { font-size: 13px; letter-spacing: 0.16em; color: var(--ink-soft); }
+svg.plant { width: 150px; height: 150px; margin: 10px 0 4px; }
+.lat { font-size: 22px; font-style: italic; font-weight: 500; }
+.de { font-size: 15px; color: var(--ink-soft); }
+hr { width: 100%; border: 0; border-top: 1px solid var(--rule); margin: 18px 0; }
+h1 { font-size: 34px; line-height: 1.12; font-weight: 500; margin: 0; text-wrap: balance; }
+.sub { font-size: 17px; font-style: italic; color: var(--ink-soft); margin-top: 8px; }
+p { font-size: 18px; line-height: 1.5; margin: 14px 0 0; max-width: 34ch; }
+a { color: var(--leaf); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
+.meta { font-size: 15px; color: var(--ink-soft); line-height: 1.6; }
+.sign { margin-top: 22px; font-size: 18px; font-style: italic; }
+@media (prefers-reduced-motion: no-preference) {
+  .open .reveal { animation: rise 900ms ease-out both; }
+  .open .reveal:nth-child(2) { animation-delay: 120ms; }
+  @keyframes rise { from { opacity: 0.001; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+</style>
+
+</head>
+<body>
+<main class="sheet">
+  <div class="inner" id="card">
+    <div class="eyebrow">HERBARIUM · NR. 25</div>
+    <svg class="plant" viewBox="0 0 150 150" aria-hidden="true">
+      <g fill="var(--leaf)" stroke="#2A4232" stroke-width="1">
+        <path d="M75 146 Q60 120 40 112 Q52 104 75 118Z"/>
+        <path d="M75 146 Q92 120 114 110 Q100 104 75 120Z"/>
+        <path d="M75 140 Q74 118 64 100 Q80 104 77 132Z"/>
+      </g>
+      <path d="M75 146 Q74 100 75 78" fill="none" stroke="#4A4230" stroke-width="2" stroke-linecap="round"/>
+      <g fill="var(--petal)" stroke="#7D7466" stroke-width="1">
+        <ellipse cx="75" cy="40" rx="15" ry="22"/>
+        <ellipse cx="75" cy="40" rx="15" ry="22" transform="rotate(72 75 58)"/>
+        <ellipse cx="75" cy="40" rx="15" ry="22" transform="rotate(144 75 58)"/>
+        <ellipse cx="75" cy="40" rx="15" ry="22" transform="rotate(216 75 58)"/>
+        <ellipse cx="75" cy="40" rx="15" ry="22" transform="rotate(288 75 58)"/>
+      </g>
+      <circle cx="75" cy="58" r="9" fill="var(--stamen)" stroke="#9A7F2A" stroke-width="1"/>
+      <g stroke="#9A7F2A" stroke-width="1.2" stroke-linecap="round">
+        <path d="M75 58 L75 46 M75 58 L85 52 M75 58 L85 64 M75 58 L65 64 M75 58 L65 52"/>
+      </g>
+    </svg>
+    <div class="lat">Helleborus niger</div>
+    <div class="de">Christrose · Ranunculaceae</div>
+    <hr>
+
+    <section id="locked">
+      <h1>Noch nicht.</h1>
+      <p>Diese Seite öffnet sich am 25. Dezember. Bis dahin fehlt dir ohnehin noch ein Kärtchen.</p>
+      <hr>
+      <div class="meta">Blüht ab: 25. Dezember 2026</div>
+    </section>
+
+    <section id="open" hidden>
+      <div class="reveal">
+        <div class="eyebrow">GUTSCHEIN</div>
+        <h1 style="margin-top:8px">Ein Abend in der Prager Staatsoper</h1>
+        <div class="sub">Státní opera, am Wenzelsplatz</div>
+      </div>
+      <div class="reveal">
+        <p>Du suchst dir das Stück und den Abend aus, ich besorge die Karten.</p>
+        <p style="font-size:16px">Den Spielplan findest du beim <a href="https://www.narodni-divadlo.cz/" target="_blank" rel="noopener">Nationaltheater</a>, zu dem die Staatsoper gehört.</p>
+        <hr>
+        <div class="meta">Fundort: alle 25 Kärtchen zusammen<br>Gesammelt: 25. Dezember 2026<br>Gültig: so lange du willst</div>
+        <div class="sign">Frohe Weihnachten.</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  var unlock = new Date(2026, 11, 25, 0, 0, 0);
+  var preview = location.hash === '#vorschau';
+  var isOpen = preview || new Date() >= unlock;
+  document.getElementById('locked').hidden = isOpen;
+  document.getElementById('open').hidden = !isOpen;
+  if (isOpen) document.getElementById('card').classList.add('open');
+})();
+</script>
+</body>
+</html>
